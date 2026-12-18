@@ -1,0 +1,27 @@
+name: Build Troko 1.54
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: espressif/idf:release-v6.1
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Compilar placa 1.54
+        shell: bash
+        run: |
+          source "$IDF_PATH/export.sh"
+          python scripts/build.py esp32-s3-touch-lcd-1.54
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: firmware-troko-1.54
+          path: build/merged-binary.bin
+          if-no-files-found: error
